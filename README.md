@@ -26,10 +26,12 @@ An intelligent, autonomous website automation agent built in Python using Playwr
 ## Project Structure
 
 - `main.py`: CLI entrypoint. Handles configuration, logging setup, and initiates the runner.
+- `app.py`: **Web frontend** — Flask server exposing a control panel UI at `http://localhost:5000`.
 - `browser_controller.py`: Playwright wrapper implementing core coordinate, keyboard, and scroll tools.
 - `element_detector.py`: Evaluates elements, calculates bounding rects, and draws image annotations.
 - `agent.py`: Houses both the `HeuristicAgent` and `LLMAgent` execution logic.
 - `config.py`: Resolves environment variables from the `.env` file with default fallbacks.
+- `templates/index.html`: The web frontend HTML/CSS/JS control panel.
 - `requirements.txt`: Python package requirements.
 - `architecture.md`: Explains architecture components, workflows, and key design decisions.
 
@@ -98,6 +100,31 @@ You can direct the agent to navigate to other pages or perform other goals:
 ```bash
 python main.py --mode heuristic --url "https://example.com" --task "Click on the more info link"
 ```
+
+---
+
+## 🌐 Web Frontend (Recommended for Evaluators)
+
+A beautiful interactive control panel lets you configure and run the agent entirely through a web browser — no terminal flags needed.
+
+### Launch the Web Server
+```bash
+source .venv/bin/activate      # activate virtual env
+python app.py                  # starts on http://localhost:5000
+```
+
+Open **http://localhost:5000** in your browser. You will see:
+
+| Feature | Description |
+|---------|-------------|
+| **Mode selector** | Toggle between Auto / Heuristic / LLM modes |
+| **Provider selector** | Choose Gemini or OpenAI for LLM mode |
+| **Target URL** | Pre-filled with the shadcn React Hook Form demo |
+| **Task description** | Customise what the agent should do |
+| **Browser mode** | Visible (watch it live!) or Headless |
+| **API Keys** | Enter keys inline — no `.env` editing required |
+| **Live log stream** | Real-time colour-coded logs appear as the agent runs |
+| **Screenshot gallery** | Click any screenshot produced during the run to enlarge it |
 
 ---
 
